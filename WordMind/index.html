@@ -1,0 +1,163 @@
+﻿<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9e9">
+    <meta name="description" content="Загадай слово — і подивись, чи зможе Іскрик його вгадати.">
+    <title>Іскрик — вгадай моє слово</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Іскрик — на головну">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>іскрик<span class="brand-dot">.</span></span>
+        </a>
+        <div id="user-badge" class="user-badge" hidden>
+          <span class="user-dot" aria-hidden="true"></span>
+          <span id="badge-name"></span>
+          <button id="download-log" class="download-log" type="button" aria-label="Завантажити журнал дій" title="Завантажити журнал дій"><span aria-hidden="true">↓</span> Завантажити журнал</button>
+          <button id="change-user" class="change-user" type="button" aria-label="Змінити нікнейм" title="Змінити нікнейм">↗</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="welcome-screen" class="welcome-screen">
+          <div class="welcome-copy">
+            <span class="eyebrow"><span class="eyebrow-star">✳</span> ГРА НА КМІТЛИВІСТЬ</span>
+            <h1>Загадай слово.<br><span>Я спробую вгадати!</span></h1>
+            <p class="intro">Загадай людину, тварину чи предмет. Я ставитиму запитання й крок за кроком звужуватиму варіанти, доки не спробую відгадати.</p>
+            <form id="nickname-form" class="nickname-form" novalidate>
+              <label for="nickname">Твій нікнейм</label>
+              <div class="input-row">
+                <input id="nickname" name="nickname" type="text" minlength="3" maxlength="15" autocomplete="nickname" placeholder="Наприклад, Сонечко" required>
+                <button class="primary-button" type="submit">Увійти на головну <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="input-hint">Від 3 до 15 літер, цифр, _ або -</p>
+              <p id="nickname-error" class="form-error" role="alert"></p>
+            </form>
+            <div id="home-start" class="home-start" hidden>
+              <p id="home-greeting" class="home-greeting"></p>
+              <button id="start-game" class="primary-button" type="button">Почати гру <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="welcome-note"><span aria-hidden="true">⚡</span> Відповідай так, як відчуваєш. Якщо не знаєш — так і скажи.</div>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="sunburst"></div>
+            <div class="float-spark spark-one">✦</div>
+            <div class="float-spark spark-two">✳</div>
+            <div class="mascot mascot-large">
+              <svg viewBox="0 0 260 280" role="img" aria-label="Милий електричний маскот">
+                <path class="mascot-tail" d="M193 191l29-14-13 30 31-11-24 36" />
+                <path class="mascot-ear" d="M91 82L75 26l39 37M166 67l31-43-4 59" />
+                <ellipse class="mascot-body" cx="131" cy="151" rx="76" ry="84" />
+                <ellipse class="mascot-cheek" cx="79" cy="160" rx="16" ry="12" />
+                <ellipse class="mascot-cheek" cx="183" cy="160" rx="16" ry="12" />
+                <ellipse class="mascot-eye" cx="108" cy="133" rx="6" ry="9" />
+                <ellipse class="mascot-eye" cx="153" cy="133" rx="6" ry="9" />
+                <path class="mascot-smile" d="M119 151q12 11 24 0" />
+                <path class="mascot-belly" d="M101 195q30 20 60 0" />
+                <path class="mascot-foot" d="M92 220q14 14 27 2M147 222q14 12 27-2" />
+                <path class="mascot-ear-tip" d="M75 26l12 43M197 24l-9 51" />
+                <path class="mascot-glint" d="M218 93l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+              </svg>
+            </div>
+            <div class="art-caption"><span class="caption-dot"></span> Знайомся, Іскрик!</div>
+          </div>
+        </section>
+
+        <section id="game-screen" class="game-screen" hidden>
+          <div class="game-heading">
+            <span class="eyebrow"><span class="eyebrow-star">✳</span> ІСКРИК ВЖЕ ДУМАЄ</span>
+            <h1>Відповідай на запитання,<br><span>а я шукатиму підказки</span></h1>
+          </div>
+          <div class="game-layout">
+            <section class="question-panel" aria-live="polite">
+              <div class="question-content">
+                <span class="question-spark" aria-hidden="true">✦</span>
+                <p id="question-text"></p>
+                <span class="answer-prompt">Обери відповідь, яка найбільше підходить</span>
+              </div>
+              <div class="answer-buttons">
+                <button class="answer-button answer-yes" data-answer="yes" type="button"><span class="answer-icon">✓</span> Так</button>
+                <button class="answer-button answer-probably-yes" data-answer="probablyYes" type="button">Скоріше так</button>
+                <button class="answer-button answer-maybe" data-answer="unknown" type="button"><span class="answer-icon">?</span> Не знаю</button>
+                <button class="answer-button answer-probably-no" data-answer="probablyNo" type="button">Скоріше ні</button>
+                <button class="answer-button answer-no" data-answer="no" type="button"><span class="answer-icon">×</span> Ні</button>
+              </div>
+              <p id="game-error" class="form-error game-error" role="alert"></p>
+              <div class="question-foot"><span aria-hidden="true">⚡</span> Не поспішай — я враховую кожну твою відповідь</div>
+            </section>
+            <aside class="mascot-panel">
+              <div class="mascot halo">
+                <svg viewBox="0 0 260 280" role="img" aria-label="Іскрик уважно слухає">
+                  <path class="mascot-tail" d="M193 191l29-14-13 30 31-11-24 36" />
+                  <path class="mascot-ear" d="M91 82L75 26l39 37M166 67l31-43-4 59" />
+                  <ellipse class="mascot-body" cx="131" cy="151" rx="76" ry="84" />
+                  <ellipse class="mascot-cheek" cx="79" cy="160" rx="16" ry="12" />
+                  <ellipse class="mascot-cheek" cx="183" cy="160" rx="16" ry="12" />
+                  <ellipse class="mascot-eye" cx="108" cy="133" rx="6" ry="9" />
+                  <ellipse class="mascot-eye" cx="153" cy="133" rx="6" ry="9" />
+                  <path class="mascot-smile" d="M119 151q12 11 24 0" />
+                  <path class="mascot-belly" d="M101 195q30 20 60 0" />
+                  <path class="mascot-foot" d="M92 220q14 14 27 2M147 222q14 12 27-2" />
+                  <path class="mascot-ear-tip" d="M75 26l12 43M197 24l-9 51" />
+                  <path class="mascot-glint" d="M218 93l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+                </svg>
+              </div>
+              <div class="mascot-thought"><span class="thought-dot"></span><span class="thought-dot"></span><span class="thought-dot"></span></div>
+              <p>Іскрик уважно<br>думає над відповіддю</p>
+            </aside>
+          </div>
+        </section>
+
+        <section id="stats-section" class="stats-section" hidden>
+          <div class="stats-heading">
+            <div><span class="eyebrow"><span class="eyebrow-star">✳</span> ТВОЇ РЕЗУЛЬТАТИ</span><h2>Статистика</h2></div>
+            <span id="stats-for" class="stats-for"></span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon stat-yellow">✦</span><span class="stat-label">Усього ігор</span><strong id="stat-games">0</strong></article>
+            <article class="stat-card"><span class="stat-icon stat-orange">⚡</span><span class="stat-label">Вгадав я</span><strong id="stat-wins">0</strong></article>
+            <article class="stat-card"><span class="stat-icon stat-peach">♡</span><span class="stat-label">Не вгадав</span><strong id="stat-losses">0</strong></article>
+            <article class="stat-card"><span class="stat-icon stat-cream">⌁</span><span class="stat-label">Середня кількість запитань</span><strong id="stat-average">—</strong></article>
+          </div>
+        </section>
+      </main>
+      <footer class="page-footer"><span>Зроблено з цікавістю</span><span class="footer-bolt">⚡</span><span>і дрібкою магії</span></footer>
+    </div>
+
+    <div id="result-modal" class="modal-backdrop" hidden>
+      <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <button id="close-result" class="modal-close" type="button" aria-label="Повернутися на головний екран" title="На головний екран">×</button>
+        <div class="result-bolt" aria-hidden="true">⚡</div>
+        <span class="eyebrow"><span class="eyebrow-star">✳</span> МОЯ ВЕРСІЯ</span>
+        <h2 id="result-title">Мені здається, це…</h2>
+        <p id="guess-word" class="guess-word"></p>
+        <p id="guess-count" class="guess-count"></p>
+        <div id="confirm-buttons" class="confirm-buttons">
+          <button id="confirm-yes" class="primary-button" type="button">Так, вгадав! <span aria-hidden="true">✦</span></button>
+          <button id="confirm-no" class="secondary-button" type="button">Ні, не вгадав</button>
+        </div>
+        <form id="reveal-form" class="reveal-form" hidden>
+          <label for="thought-word">Яке слово ти загадав?</label>
+          <div class="input-row">
+            <input id="thought-word" type="text" maxlength="60" placeholder="Напиши слово тут" required>
+            <button class="primary-button" type="submit">Зберегти</button>
+          </div>
+          <p class="input-hint">Запишу свою поразку у твою статистику.</p>
+        </form>
+        <div id="result-success" class="result-success" hidden>
+          <p id="result-message"></p>
+          <p class="result-home-hint">Натисни ×, щоб повернутися на головний екран.</p>
+        </div>
+        <p id="result-error" class="form-error" role="alert"></p>
+      </section>
+    </div>
+    <div id="lightning-flash" class="lightning-flash" aria-hidden="true"></div>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
